@@ -1,0 +1,10 @@
+/build/
+*.obj
+*.o
+*.exe
+*.pdb
+*.zip
+.DS_Store
+Thumbs.db
+.vs/
+node_modules/

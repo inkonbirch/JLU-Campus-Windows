@@ -1,0 +1,38 @@
+name: Windows client smoke test
+on:
+  push:
+    branches: ['qa/windows-2.0.0-smoke-20261231']
+    paths: ['.github/workflows/windows-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify EXE and run UI walkthrough
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expected = @{
+            'JLU Campus.exe' = '91bcc955a5237bfbb3400c04a3fe4cb6cd470eee3999a4ddb3c99bb8d9b3af09'
+            'windows.exe' = '88e8cfc1dd0103b9a4d81ab8e72bb5d3f447560d1294c1b7efd86eb4c3565afd'
+            'session.exe' = '4a32d26b74c5ff80c304cafdd036dd8f56021ff660566e3552629b9ddc6f0127'
+            'Rules.exe' = '7f266bda31687e5f46baae7d7cf1e35a4350e75fef99df1608a681a634e03201'
+            'Layout.exe' = 'c81999684d48bde0b1820ee977b99944eab7477eaca2d0accc55a6bfb2c4bceb'
+          }
+          foreach ($name in $expected.Keys) {
+            if ((Get-FileHash -LiteralPath (Join-Path 'qa' $name)).Hash -ne $expected[$name]) { throw "Unexpected hash for $name" }
+          }
+          Write-Host 'PASS all SHA256 checks including original EXE'
+          Write-Host ([System.Environment]::OSVersion.VersionString)
+          $failed = @()
+          foreach ($name in 'session.exe','Rules.exe','Layout.exe','windows.exe') {
+            Write-Host "Running $name"
+            & (Join-Path $PWD "qa/$name")
+            if ($LASTEXITCODE -ne 0) { $failed += $name }
+          }
+          if ($failed.Count -gt 0) { throw "Failed tests: $failed" }

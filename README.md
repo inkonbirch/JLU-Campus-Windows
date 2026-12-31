@@ -12,7 +12,9 @@
 
 吉林大学校园网非官方客户端。解压后运行 `JLU Campus.exe`，无需另装 Qt。支持复制校园网 IP、选择网卡、登录 Windows 时启动和跟随系统切换深浅色。
 
-**测试进度**　2.0.0 已通过交叉编译和离线测试，仍待 Windows 真机和校内网络验证。暂未发布正式安装包。
+<p align="center"><strong><a href="https://github.com/inkonbirch/JLU-Campus-Windows/releases/download/v2.0.0/JLU-Campus-Windows-2.0.0-x64.zip">下载 Windows x64 便携版 · v2.0.0</a></strong>　·　<a href="https://github.com/inkonbirch/JLU-Campus-Windows/releases/tag/v2.0.0">发布说明与校验值</a></p>
+
+适用于 Windows 10 22H2 和 Windows 11 的 64 位 x86 电脑。请下载上面的 ZIP，GitHub 自动生成的 Source code 压缩包只含源码。程序未经 Authenticode 签名，Windows 可能提示未知发布者。请从本仓库下载并核对 SHA-256。
 
 ## 第一次使用
 
@@ -20,7 +22,7 @@
 2. 先接入校园网。无线用户连接 JLU.PC，有线用户核对学校登记的网卡地址与网络配置。输入校园网账号（邮箱名前缀）和密码，点击「连接校园网」。
 3. 网卡默认自动选择。若选错，点「网卡」，从本机已连接并获得 IPv4 地址的以太网或 Wi-Fi 网卡中选择。更换转接器后请重新核对。此操作不会更改学校绑定。
 4. 点右上角 × 收起到系统托盘。左键点建筑图标打开或收起，右键可打开设置或退出。Windows 可能把图标放在任务栏上箭头的隐藏图标区。再次双击 EXE 也可唤出面板。
-5. 首次测试建议先手动连接，核对 IP 和计时，再试断开、睡眠和唤醒。反馈问题时请遮住账号、密码、IP 和网卡地址。
+5. 首次使用建议先手动连接，核对 IP 和计时，再试断开、睡眠和唤醒。反馈问题时请遮住账号、密码、IP 和网卡地址。
 
 ## 连接与隐私
 
@@ -35,7 +37,7 @@
 
 使用 Linux、Bash 和 LLVM-MinGW 的 x86_64 UCRT 工具链。将其 bin 目录加入 PATH 后，在源码根目录执行 bash build.sh。生成文件为 build/JLU Campus.exe。编译不需要 Node、Qt 或网络，资源已包含在 assets 目录。仅在重新生成图标资源时需要进入 assets 目录运行 node build-art.cjs，并事先安装 lucide 和 sharp。
 
-Linux 下执行 bash test.sh，需 g++ 和 POSIX 线程支持。测试使用内存模拟收发，覆盖登录、拒绝、心跳、取消、重连决策、电源判断、视图布局及命中区域。没有向校园网发送测试账号。窗口渲染、托盘、凭据、睡眠与真实网络行为需要在 Windows 上验收。
+Linux 下执行 bash test.sh，需 g++ 和 POSIX 线程支持。测试使用内存模拟收发，覆盖登录、拒绝、心跳、取消、重连决策、电源判断、视图布局及命中区域。没有向校园网发送测试账号。2.0.0 已完成 Windows 真机试用。[Windows 云端测试](https://github.com/inkonbirch/JLU-Campus-Windows/actions/runs/52903264501)另行验证了程序启动、设置切换、托盘收起与恢复、单实例运行和退出。云端测试未使用真实校园网账号。
 
 ## 项目来源与致谢
 

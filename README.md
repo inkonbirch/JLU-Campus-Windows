@@ -40,6 +40,7 @@ Linux 下执行 bash test.sh，需 g++ 和 POSIX 线程支持。测试使用内�
 ## 项目来源与致谢
 
 感谢 [code4lala/drcom-jlu-qt](https://github.com/code4lala/drcom-jlu-qt) 及其贡献者提供跨平台客户端，感谢 [mchome/dogcom](https://github.com/mchome/dogcom) 及相关开源项目。完整的上游来源及授权说明见 [NOTICE.md](./NOTICE.md)。
+
 感谢我文哥还有小闹钟，谢谢。其他不多说了，你们肯定都懂。
 
 [LICENSE](./LICENSE) · [AGPL-3.txt](./AGPL-3.txt) · [Lucide 图标许可](./LUCIDE-LICENSE.txt) · [LLVM 许可](./LLVM-LICENSE.txt)

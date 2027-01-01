@@ -1,0 +1,91 @@
+name: Windows v2.0.1
+on:
+  push:
+    branches: ['release/windows-2.0.1']
+    paths: ['.github/workflows/publish-windows-2.0.1.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'inkonbirch/JLU-Campus-Windows' && github.ref == 'refs/heads/release/windows-2.0.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      SOURCE: e30cd93c32f7b3a3e39be43a32f51dcecad84a46
+      PACKAGE: JLU-Campus-Windows-2.0.1-x64.zip
+      ART: 7551cbaf53d066e5392f6eca2909901ec6de22e21e9808598e75e1c2f2e0abac
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: e30cd93c32f7b3a3e39be43a32f51dcecad84a46
+          persist-credentials: false
+      - name: Build, test and verify package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          echo "$ART  assets/Dingxin.jpg" | shasum -a 256 -c -
+          bash test.sh
+          toolchain=llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64
+          curl -fsSL --retry 3 "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/$toolchain.tar.xz" -o "$RUNNER_TEMP/toolchain.tar.xz"
+          echo "7f4e94c4c3a22644d55d161c15c3c0cb4aae2373a83af87e460bb8c0af7058be  $RUNNER_TEMP/toolchain.tar.xz" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/toolchain.tar.xz" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/$toolchain/bin:$PATH"
+          bash build.sh
+          mkdir 'JLU Campus'
+          cp 'build/JLU Campus.exe' LICENSE AGPL-3.txt LLVM-LICENSE.txt LUCIDE-LICENSE.txt NOTICE.md 'JLU Campus/'
+          git archive --format=zip --prefix=JLU-Campus-Windows-2.0.1/ HEAD > 'JLU Campus/Source.zip'
+          cd 'JLU Campus'
+          file 'JLU Campus.exe' | grep -F 'PE32+ executable (GUI) x86-64' || { file 'JLU Campus.exe' | grep -E 'PE32\+.*GUI.*x86-64'; }
+          sha256sum 'JLU Campus.exe' > SHA256.txt
+          unzip -tq Source.zip
+          unzip -p Source.zip JLU-Campus-Windows-2.0.1/assets/Dingxin.jpg | cmp ../assets/Dingxin.jpg -
+          python3 - <<'PY'
+          from pathlib import Path
+          s = Path('../RELEASE.md').read_text().replace('**','').replace('`','')
+          Path('使用说明.txt').write_bytes(s.replace('\n','\r\n').encode('utf-8-sig'))
+          b=Path('JLU Campus.exe').read_bytes()
+          assert Path('../assets/Dingxin.jpg').read_bytes() in b
+          assert '2.0.1.1'.encode('utf-16-le') in b
+          assert 'JLU Campus for Windows  ·  2.0.1'.encode('utf-16-le') in b
+          assert 'Zx文   ·   小闹钟'.encode('utf-16-le') in b
+          print('Verified x64 EXE, resources, version and credits')
+          PY
+          cd ..
+          zip -qr "$PACKAGE" 'JLU Campus'
+          unzip -tq "$PACKAGE"
+          unzip -p "$PACKAGE" 'JLU Campus/JLU Campus.exe' | cmp 'build/JLU Campus.exe' -
+          shasum -a 256 "$PACKAGE" | tee package.sha256
+      - name: Wait for verified source on default branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: inkonbirch/JLU-Campus-Windows
+        run: |
+          set -euo pipefail
+          for n in {1..60}; do
+            current="$(gh api "repos/$GH_REPO/commits/main" --jq .sha)"
+            if [[ "$current" == "$SOURCE" ]]; then exit 0; fi
+            test "$current" = "a5c6da2851501481e4c449f53db742f2f0832cb5"
+            sleep 8
+          done
+          exit 1
+      - name: Publish stable v2.0.1
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: inkonbirch/JLU-Campus-Windows
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO" --jq .visibility)" = public
+          test "$(gh api "repos/$GH_REPO/tags" --jq 'map(select(.name=="v2.0.1")) | length')" = 0
+          gh release create v2.0.1 "$PACKAGE" --target "$SOURCE" --latest --title 'JLU Campus for Windows v2.0.1 正式版' --notes '换了个新气象🌚 新年快乐！2027 年的祝福，我已收到。'
+          gh api "repos/$GH_REPO/releases/latest" --jq '[.tag_name,.draft,.prerelease,.html_url,.assets[0].name,.assets[0].digest]'
+      - name: Verify public download
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir verify-download
+          cd verify-download
+          curl --retry 4 --retry-all-errors -fsSL "https://github.com/inkonbirch/JLU-Campus-Windows/releases/download/v2.0.1/$PACKAGE" -o "$PACKAGE"
+          shasum -a 256 -c ../package.sha256

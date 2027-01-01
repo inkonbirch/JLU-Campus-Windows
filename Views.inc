@@ -147,7 +147,7 @@ template <class Canvas> void drawInfo(Canvas &d) {
         d.heading(L"关于", true);
         d.logo(132, 65, 84);
         d.text(L"吉大校园网", 20, 156, 308, 34, 21, p.fg, true, 1);
-        d.text(L"JLU Campus for Windows  ·  2.0.0", 16, 193, 316, 24, 13, p.weak, false, 1);
+        d.text(L"JLU Campus for Windows  ·  2.0.1", 16, 193, 316, 24, 13, p.weak, false, 1);
         d.text(L"吉林大学校园网非官方客户端", 16, 218, 316, 22, 13, p.weak, false, 1);
         d.box(16, 259, 316, 85, 8, p.blue, 0, 22);
         d.text(L"特别鸣谢", 16, 270, 316, 25, 13, p.blue, false, 1);

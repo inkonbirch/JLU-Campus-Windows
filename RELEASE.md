@@ -1,10 +1,10 @@
-# JLU Campus for Windows v2.0.0
+# JLU Campus for Windows v2.0.1
 
 吉大校园网 Windows 客户端正式版，适用于 Windows 10 22H2 和 Windows 11（x64）。采用 Win32 和 GDI+，解压即用，无需另装 Qt。
 
 ## 下载与使用
 
-1. 下载 [JLU-Campus-Windows-2.0.0-x64.zip](https://github.com/inkonbirch/JLU-Campus-Windows/releases/download/v2.0.0/JLU-Campus-Windows-2.0.0-x64.zip)，完整解压到固定文件夹。
+1. 下载 [JLU-Campus-Windows-2.0.1-x64.zip](https://github.com/inkonbirch/JLU-Campus-Windows/releases/download/v2.0.1/JLU-Campus-Windows-2.0.1-x64.zip)，完整解压到固定文件夹。
 2. 接入校园网，退出其他校园网认证客户端，双击 `JLU Campus.exe`。首次使用请手动登录。
 3. 关闭窗口后，程序会收起到系统托盘。左键点击建筑图标可重新打开，右键可进入设置或退出。
 

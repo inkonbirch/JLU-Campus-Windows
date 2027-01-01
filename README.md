@@ -12,7 +12,7 @@
 
 吉林大学校园网非官方客户端。解压后运行 `JLU Campus.exe`，无需另装 Qt。支持复制校园网 IP、选择网卡、登录 Windows 时启动和跟随系统切换深浅色。
 
-<p align="center"><strong><a href="https://github.com/inkonbirch/JLU-Campus-Windows/releases/download/v2.0.0/JLU-Campus-Windows-2.0.0-x64.zip">下载 Windows x64 便携版 · v2.0.0</a></strong>　·　<a href="https://github.com/inkonbirch/JLU-Campus-Windows/releases/tag/v2.0.0">发布说明与校验值</a></p>
+<p align="center"><strong><a href="https://github.com/inkonbirch/JLU-Campus-Windows/releases/download/v2.0.1/JLU-Campus-Windows-2.0.1-x64.zip">下载 Windows x64 便携版 · v2.0.1</a></strong>　·　<a href="https://github.com/inkonbirch/JLU-Campus-Windows/releases/tag/v2.0.1">发布说明与校验值</a></p>
 
 适用于 Windows 10 22H2 和 Windows 11 的 64 位 x86 电脑。请下载上面的 ZIP，GitHub 自动生成的 Source code 压缩包只含源码。程序未经 Authenticode 签名，Windows 可能提示未知发布者。请从本仓库下载并核对 SHA-256。
 
